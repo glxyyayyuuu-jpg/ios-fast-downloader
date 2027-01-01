@@ -18,7 +18,7 @@ struct ContentView: View {
             Form {
                 TextField("https://... file link", text: $url)
                     .keyboardType(.URL).autocapitalization(.none).disableAutocorrection(true)
-                Stepper("Parts: \(parts)", value: $parts, in: 1...16)
+                Stepper("Parts: \(parts)", value: $parts, in: 1...50)
                 Button("Download", action: start).disabled(state == 1 || url.isEmpty)
                 if total > 0 { ProgressView(value: Double(min(done, total)), total: Double(total)) }
                 Text(status)
