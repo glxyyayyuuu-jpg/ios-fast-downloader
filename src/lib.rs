@@ -59,7 +59,7 @@ pub fn download(url: &str, path: &str, parts: u64) -> R<()> {
         Some(size) if size > 0 => {
             TOTAL.store(size, SeqCst);
             file.set_len(size)?;
-            let n = parts.clamp(1, 16).min(size);
+            let n = parts.clamp(1, 50).min(size);
             let chunk = size.div_ceil(n);
             thread::scope(|s| -> R<()> {
                 let handles: Vec<_> = (0..n)
